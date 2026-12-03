@@ -5,6 +5,7 @@ Format RPS tiap dosen beda-beda, jadi ekstraksi memakai heuristik regex + fallba
 """
 import json, re, shutil, subprocess
 from pathlib import Path
+from difflib import SequenceMatcher
 
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
 OUT = Path(__file__).resolve().parent.parent / "data" / "processed" / "courses.json"
@@ -21,10 +22,16 @@ def pdf_text(path):
 def squash(s):
     return re.sub(r"\s+", " ", s).strip()
 
+TYPO_FIXES = {
+    "pemorgraman": "pemrograman",
+    "permrograman": "pemrograman",
+}
+
 def tidy_name(n):
-    """Buang sisa kata non-nama: ttd, unj, rps, sti, nama dosen dalam kurung."""
     n = re.sub(r"\([^)]*\)", " ", n)
     n = re.sub(r"(?i)\b(ttd|unj|rps|sti|mku|mkwu|sfd|revisi)\b", " ", n)
+    for wrong, right in TYPO_FIXES.items():
+        n = re.sub(wrong, right, n, flags=re.I)
     n = re.sub(r"[:\-]+\s*$", "", squash(n))
     return squash(n).title()
 
@@ -68,12 +75,15 @@ def get_pokok_bahasan(text):
     return squash(body)[:4000]
 
 def dedup(docs):
-    """Satu mata kuliah = satu dokumen. Kalau ada versi ganda, ambil yang teksnya paling panjang."""
     best = {}
     for d in docs:
         k = re.sub(r"[^a-z]", "", d["nama"].lower())
-        if k not in best or len(d["full_text"]) > len(best[k]["full_text"]):
+        match = next((kk for kk in best
+                      if SequenceMatcher(None, k, kk).ratio() >= 0.92), None)
+        if match is None:
             best[k] = d
+        elif len(d["full_text"]) > len(best[match]["full_text"]):
+            best[match] = d
     out = list(best.values())
     for i, d in enumerate(out):
         d["id"] = i

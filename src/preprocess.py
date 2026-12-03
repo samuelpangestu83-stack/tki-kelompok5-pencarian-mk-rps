@@ -27,13 +27,18 @@ def preprocess(text):
 
 QUERY_STOPWORDS = {"saya", "aku", "mau", "ingin", "pengen", "belajar", "mempelajari",
                    "pelajari", "soal", "tentang", "mengenai", "terkait", "bidang",
-                   "menguasai", "kuasai", "bisa", "cara", "materi", "matkul"}
+                   "menguasai", "kuasai", "bisa", "cara", "materi", "matkul"
+                   "menemukan", "mencari", "cari", "temukan", "bagaimana", "sering", "dibeli"}
 
 SYNONYMS = {
     "cybersecurity": ["keamanan", "siber", "security", "forensik"],
     "cyber": ["siber", "keamanan"],
     "ai": ["kecerdasan", "buatan"],
     "ml": ["machine", "learning", "pembelajaran", "mesin"],
+    "mengelompokkan": ["clustering", "klaster", "klasterisasi"],
+    "pengelompokan": ["clustering", "klaster", "klasterisasi"],
+    "dibeli": ["asosiasi", "association"],
+    "bersamaan": ["asosiasi", "association", "pola"], 
 }
 
 def preprocess_query(text):
