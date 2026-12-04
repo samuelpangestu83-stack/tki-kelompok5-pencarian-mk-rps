@@ -31,6 +31,7 @@ def preprocess(text):
     return [_stem(t) for t in toks]
 
 
+
 QUERY_STOPWORDS = {
     "saya", "aku", "mau", "ingin", "pengen", "belajar", "mempelajari",
     "pelajari", "soal", "tentang", "mengenai", "terkait", "bidang",
@@ -52,7 +53,7 @@ SYNONYMS = {
     "pengelompokan": ["clustering", "klaster", "klasterisasi"],
     "dibeli": ["asosiasi", "association"],
     "bersamaan": ["asosiasi", "association", "pola"],
-    #basis data
+    # basis data
     "database": ["basis", "data"],
     "tabel": ["basis", "data", "normalisasi"],
     "sql": ["basis", "data", "query"],
@@ -71,8 +72,15 @@ SYNONYMS = {
     "ponsel": ["bergerak", "mobile", "android"],
     "android": ["bergerak", "mobile"],
     # temu kembali informasi
-    "pencari": ["temu", "kembali", "informasi"],
-    "pencarian": ["temu", "kembali", "informasi"],
+    "pencari": ["temu", "kembali", "informasi", "search", "engine"],
+    "pencarian": ["temu", "kembali", "informasi", "search", "engine"],
+    "mengurutkan": ["ranking", "peringkat"],
+    # kecerdasan buatan (RPS memakai ejaan "heuristik" dan "heuristic")
+    "heuristik": ["heuristic"],
+    # rekayasa perangkat lunak
+    "kebutuhan": ["requirement"],
+    # web
+    "situs": ["web"],
     # forensik
     "insiden": ["forensik"],
     "bukti": ["forensik"],
