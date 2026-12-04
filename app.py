@@ -11,6 +11,8 @@ MODELS = {"bm25": BM25Model(idx), "tfidf": TfidfModel(idx)}
 def home():
     q = request.args.get("q", "").strip()
     key = request.args.get("model", "bm25")
+    if key not in MODELS:
+        key = "bm25"
     results = []
     if q:
         for did, score in MODELS[key].search(q, k=10):

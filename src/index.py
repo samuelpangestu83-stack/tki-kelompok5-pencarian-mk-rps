@@ -41,6 +41,14 @@ class InvertedIndex:
     def save_stats(self, path):
         json.dump({"N": self.N, "vocab": len(self.index)}, open(path, "w"))
 
-def load_index(path="data/processed/courses.json"):
-    docs = json.load(open(path, encoding="utf-8"))
+EXCLUDE = {  # MKU non-STI dan duplikat; sesuaikan
+    "Pai", "Pancasila", "Pendidikan Pancasila", "Pendidikan Agama Hindu",
+    "Pendidikan Agama Islam", "Pendidikan Agama Katolik",
+    "Pendidikan Agama Kristen Protestan", "Pendidikan Kewarganegaraan",
+    "Bahasa Indonesia", "Bahasa Inggris", "Wawasan Pendidikan",
+    "Forensik It",   # pilih salah satu dari Forensik It/Ti setelah bandingkan isinya
+}
+
+def load_index(path="data/processed/courses.json", exclude=EXCLUDE):
+    docs = [d for d in json.load(open(path, encoding="utf-8")) if d["nama"] not in exclude]
     return InvertedIndex().build(docs)

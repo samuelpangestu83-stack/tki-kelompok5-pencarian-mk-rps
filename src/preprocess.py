@@ -51,7 +51,6 @@ SYNONYMS = {
     # data mining
     "mengelompokkan": ["clustering", "klaster", "klasterisasi"],
     "pengelompokan": ["clustering", "klaster", "klasterisasi"],
-    "dibeli": ["asosiasi", "association"],
     "bersamaan": ["asosiasi", "association", "pola"],
     # basis data
     "database": ["basis", "data"],
